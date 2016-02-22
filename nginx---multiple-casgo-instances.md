@@ -1,3 +1,4 @@
+```
 server {
     server_name casgo.test test.casgo.local casgo.local;
     listen 80;
@@ -15,3 +16,4 @@ server {
         include fastcgi_params;
     }
 }
+```
