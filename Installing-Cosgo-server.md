@@ -27,6 +27,7 @@ Run like this:
 
 Each one edit the crontab to this
 ``` 
+MANDRILL_API_KEY=1234
 COSGO_DESTINATION=test@isupon.us
 COSGOPORT=8080 # CHANGE THIS EACH ACCORDING TO NGINX PORT
 #COSGO_API_KEY=contact
