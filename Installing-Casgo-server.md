@@ -23,3 +23,20 @@ Run like this:
 ```
 # COSGOPORT=8080 cosgo-upgrade <demonname>
 ```
+
+
+Each one edit the crontab to this
+``` 
+COSGO_DESTINATION=test@isupon.us
+COSGOPORT=8080 # CHANGE THIS EACH ACCORDING TO NGINX PORT
+#COSGO_API_KEY=contact
+
+# uncomment this one just for manual kick start or testing
+# * * * * * /usr/bin/pkill -u $USER cosgo;$HOME/cosgo -insecure -fastcgi -port $COSGOPORT
+
+45 * * * * /usr/bin/pkill -u $USER casgo;$HOME/cosgo -insecure -fastcgi -port $COSGOPORT > /dev/null 2>&1
+
+19 4 * * * /usr/bin/pkill -u $USER casgo;$HOME/cosgo -insecure -fastcgi -port $COSGOPORT > /dev/null 2>&1
+
+@reboot $HOME/cosgo -insecure -fastcgi -port $COSGOPORT > /dev/null 2>&1
+```
