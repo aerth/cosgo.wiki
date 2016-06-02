@@ -1,43 +1,27 @@
+It is now very easy to install and use cosgo.
+
 ```
-# Each demon dir is owned by a unprivileged system daemon type user.
-
-/demon/test1/cosgo.log (write access)
-/demon/test1/cosgo (executable)
-/demon/test1/templates/{index.html, error.html, form.html}
-/demon/test1/static/{anything}
-
-/demon/test2/cosgo.log (write access)
-/demon/test2/cosgo (executable)
-/demon/test2/templates/
-/demon/test2/static/
-
-/demon/test3/cosgo.log (write access)
-/demon/test3/cosgo (executable)
-/demon/test3/templates/
-/demon/test3/static/
+export GOPATH=/tmp/go
+go get -d -v -u github.com/aerth/cosgo
+cd /tmp/go/src/github.com/aerth/cosgo
+make && sudo make install
+unset GOPATH
 ```
 
-Then install script/upgrade to /usr/local/bin/cosgo-upgrade and same with launch to /usr/local/bin/cosgo-launch.
+This downloads and builds latest source. The `sudo make install` bit installs a default template and static directories to /usr/local/cosgo, and installs the binary to /usr/local/bin/
 
-Run like this:
-```
-# COSGOPORT=8080 cosgo-upgrade <demonname>
-```
+Running `cosgo` is easy. To get started, just type "cosgo -debug" and open up http://localhost:8080
 
+There are a grip of flags, for customizing how cosgo runs.
 
-Each one edit the crontab to this
-``` 
-MANDRILL_API_KEY=1234
-COSGO_DESTINATION=test@isupon.us
-COSGOPORT=8080 # CHANGE THIS EACH ACCORDING TO NGINX PORT
-#COSGO_API_KEY=contact
+How to enroll a (seconf) config file:
+`cosgo config`
 
-# uncomment this one just for manual kick start or testing
-# * * * * * /usr/bin/pkill -u $USER cosgo;$HOME/cosgo -insecure -fastcgi -port $COSGOPORT
+Here is an example for usage with fastcgi and using a config file:
+`cosgo -fastcgi -config`
 
-45 * * * * /usr/bin/pkill -u $USER casgo;$HOME/cosgo -insecure -fastcgi -port $COSGOPORT > /dev/null 2>&1
+With no flags, cosgo shows the default template with a contact form. You can get fancy with it.
 
-19 4 * * * /usr/bin/pkill -u $USER casgo;$HOME/cosgo -insecure -fastcgi -port $COSGOPORT > /dev/null 2>&1
+`cosgo -fastcgi -config -port 8001 -bind 0.0.0.0 -gpg my-public-key.asc -pages=true -nolog -quiet -files=false -resolvemail=true -static=false`
 
-@reboot $HOME/cosgo -insecure -fastcgi -port $COSGOPORT > /dev/null 2>&1
-```
+(The first config you make, you might as well just hit ENTER twelve times to try it out with no password) 
